@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { calendar, profiles } from "../lib/demo";
 import { Health } from "./health";
-function Wave() {
+export function Wave() {
   return (
     <svg aria-hidden="true" viewBox="0 0 760 280" preserveAspectRatio="none">
       <defs>
