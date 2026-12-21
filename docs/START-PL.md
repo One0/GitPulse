@@ -1,10 +1,10 @@
 # Mission 001 na macOS
 
-Rozpakuj ZIP do nowego katalogu. W Terminalu przejdź do folderu GitPulse z plikiem package.json. Użyj Node.js 24 i npm.
+Przejdź do lokalnego repozytorium GitPulse z plikiem package.json. Jeśli nie masz kopii, wykonaj `git clone https://github.com/One0/GitPulse.git` i `cd GitPulse`. Użyj Node.js 24 i npm.
 
 ```sh
 node --version
-npm ci
+npm ci --strict-peer-deps
 npm run check
 npx playwright install chromium
 npm run test:e2e
@@ -13,26 +13,26 @@ npm run dev
 
 Otwórz http://localhost:3000. Po sprawdzeniu aplikacji zatrzymaj serwer skrótem Control+C. Dane są przykładowe. Do uruchomienia projektu nie potrzebujesz tokenu.
 
-## Pierwszy podpisany commit
+## Praca na osobnej gałęzi
 
-W nowym folderze projektu, przy skonfigurowanym podpisywaniu SSH, wykonaj poniższe polecenia. Przejrzyj listę plików przed zatwierdzeniem.
+Przed rozpoczęciem zmian sprawdź, czy katalog roboczy jest czysty. Poniższe polecenia zakładają uprawnienia do zapisu w repozytorium.
 
 ```sh
-git init -b main
-git add .
 git status --short
-git diff --cached --check
-git commit -S -m "feat: bootstrap GitPulse with SVG Card Studio and CI"
-git verify-commit HEAD
+git switch main
+git pull --ff-only origin main
+git switch -c docs/update-setup
 ```
 
-## Publikacja
-
-Po wybraniu licencji utwórz na GitHubie puste repozytorium One0/GitPulse bez inicjalizowania README. Jeśli nazwa jest już zajęta, wybierz nową i dostosuj adres. Nie nadpisuj istniejącego projektu.
+Po edycji instrukcji sprawdź zmiany i podpisz commit skonfigurowanym kluczem.
 
 ```sh
-git remote add origin git@github.com:One0/GitPulse.git
-git push -u origin main
+git add docs/START-PL.md
+git diff --cached --check
+git diff --cached
+git commit -S -m "docs: update local setup instructions"
+git verify-commit HEAD
+git push -u origin HEAD
 ```
 
-W zakładce Actions sprawdź wynik CI dla wysłanego commitu. Przy pierwszym uruchomieniu Playwright może pobrać dodatkowe pliki przeglądarki.
+Utwórz pull request do main i sprawdź wynik CI dla wysłanego commitu.
