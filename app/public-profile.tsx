@@ -1,3 +1,4 @@
+import { PublicPractices } from "./health";
 import { Analytics } from "./analytics";
 import { useState } from "react";
 import { validLogin, type Profile } from "../lib/profile";
@@ -40,6 +41,11 @@ export function PublicProfile({
         ))}
       </div>
       <Analytics key={data.login + data.sampledAt} data={data} />
+      <PublicPractices
+        key={data.login + data.sampledAt}
+        owner={data.login}
+        repos={data.repos.map((r) => r.name)}
+      />
       <div className="breakdown">
         <article>
           <div className="row">

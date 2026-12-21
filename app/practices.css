@@ -1,0 +1,185 @@
+.repo-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 18px 0;
+}
+.repo-options select {
+  max-width: 100%;
+}
+.health button[aria-pressed="true"] {
+  background: #252441;
+  border-color: #8574c6;
+}
+.practice {
+  overflow-wrap: anywhere;
+}
+.practice h3 {
+  margin: 8px 0;
+  font-size: 18px;
+}
+.practice .ring {
+  width: 84px;
+}
+.practice .ring b {
+  font-size: 24px;
+}
+.practice-layout {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 20px;
+  margin-top: 20px;
+}
+.practice-layout > div,
+.practice-item span {
+  min-width: 0;
+}
+.practice .row {
+  gap: 6px;
+}
+.practice-item {
+  margin-top: 8px;
+  display: grid;
+  grid-template-columns: 44px 1fr 90px;
+  gap: 12px;
+  width: 100%;
+  text-align: left;
+  align-items: center;
+  background: #171c2d;
+  font-size: 15px;
+  padding: 12px;
+}
+.practice-item small,
+.practice code {
+  display: block;
+  margin-top: 6px;
+  line-height: 1.5;
+  color: var(--dim);
+  font: 12px/1.5 Arial;
+}
+.practice code {
+  font-family: monospace;
+  user-select: all;
+}
+.practice-item span:last-child {
+  text-align: right;
+  font-size: 12px;
+  color: var(--b);
+}
+.practice-item progress {
+  width: 100%;
+  height: 7px;
+  display: block;
+  margin-top: 6px;
+}
+.practice-item svg {
+  width: 100%;
+}
+.proof {
+  background: #121622;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 12px;
+}
+.proof-row,
+.badge-export {
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.proof-row a {
+  display: block;
+  margin: 6px 0;
+  font: 13px monospace;
+}
+.practice .proof p {
+  font-size: 13px;
+  color: var(--dim);
+}
+.badge-export a {
+  color: var(--b);
+  font-size: 13px;
+}
+.paper {
+  background: #090c12;
+  padding: 10px;
+  border-radius: 12px;
+  margin: 10px 0;
+}
+.paper.light {
+  background: white;
+}
+.paper img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 370px;
+}
+.health dialog {
+  max-height: 88vh;
+}
+@media (max-width: 850px) {
+  .practice-layout {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 520px) {
+  .practice-item {
+    grid-template-columns: 32px 1fr 72px;
+    padding: 9px 6px;
+    font-size: 13px;
+    gap: 6px;
+  }
+  .practice-item small {
+    font-size: 11px;
+  }
+  .practice .row button {
+    padding: 9px;
+  }
+  .practice .proof {
+    padding: 12px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .practice-item {
+    transition:
+      background 0.2s,
+      border-color 0.2s;
+  }
+  .practice-item:hover {
+    border-color: var(--a);
+  }
+}
+.practice .proof-row b {
+  font: 600 15px/1.5 Arial;
+  letter-spacing: normal;
+  margin: 0;
+}
+.practice h3 {
+  font-weight: 600;
+  letter-spacing: -0.3px;
+}
+.practice-layout > div:first-child > .row {
+  justify-content: flex-start;
+  gap: 8px;
+}
+.practice-item progress {
+  appearance: none;
+  border: 0;
+  height: 4px;
+  background: #353952;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.practice-item progress::-webkit-progress-bar {
+  background: #353952;
+}
+.practice-item progress::-webkit-progress-value {
+  background: currentColor;
+}
+.practice-item progress::-moz-progress-bar {
+  background: currentColor;
+}
+.practice-item progress {
+  color: inherit;
+}
