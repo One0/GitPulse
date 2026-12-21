@@ -1,5 +1,9 @@
 import { createLookup, LookupError } from "../../../lib/github";
-const lookup = createLookup(fetch, process.env.GITPULSE_GITHUB_TOKEN);
+const lookup = createLookup(
+  fetch,
+  process.env.GITPULSE_GITHUB_TOKEN,
+  process.env.GITPULSE_ACTIVITY === "true",
+);
 export async function GET(request: Request) {
   const headers = new Headers({ "Cache-Control": "no-store" });
   try {

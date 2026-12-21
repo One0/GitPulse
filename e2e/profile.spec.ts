@@ -22,6 +22,7 @@ test("public search, card and demo remain distinct", async ({ page }) => {
   await page.getByLabel("GitHub username").fill("test-user");
   await page.getByText("Search GitHub").click();
   await expect(page.locator("h1")).toHaveText("test-user");
+  await expect(page.getByText("Activity unavailable")).toBeVisible();
   await expect(page.getByText("Repository health")).toHaveCount(0);
   expect(await page.evaluate(() => document.body.scrollWidth)).toBe(375);
   await page.getByText("Customize card ↗").click();
@@ -59,4 +60,60 @@ test("rate limit explains retry time", async ({ page }) => {
   await expect(page.locator("form").getByRole("alert")).toContainText(
     "Retry in 60s",
   );
+});
+
+test("calendar comparison, keyboard, records and language filters", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 375, height: 840 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.route("**/api/profile?*", (route) =>
+    route.fulfill({
+      json: {
+        login: "tester",
+        count: 3,
+        followers: 0,
+        following: 0,
+        top: [],
+        sampledAt: "2026-12-21T12:00:00Z",
+        repos: ["Swift", "Go", null].map((language, i) => ({
+          name: "project" + i,
+          stars: i,
+          language,
+        })),
+        calendar: Array.from({ length: 364 }, (_, i) => ({
+          date: new Date(Date.UTC(2025, 11, 22 + i)).toISOString().slice(0, 10),
+          count: i === 300 ? 20 : 1,
+        })),
+      },
+    }),
+  );
+  await page.goto("/");
+  await page.getByLabel("GitHub username").fill("tester");
+  await page.getByText("Search GitHub").click();
+  const grid = page.locator("#grid button");
+  await expect(grid).toHaveCount(182);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(
+    375,
+  );
+  await page.getByText("13 weeks").click();
+  await expect(grid).toHaveCount(91);
+  await page.getByLabel("Previous period").uncheck();
+  await expect(page.locator("#chart polyline")).toHaveCount(0);
+  await page.getByText("↗ Peak day").click();
+  await expect(grid.nth(27)).toBeFocused();
+  await page.keyboard.press("ArrowLeft");
+  await expect(grid.nth(20)).toBeFocused();
+  await page.getByText("↗ Best week").click();
+  await expect(grid.nth(21)).toBeFocused();
+  await page.locator("#langs button").filter({ hasText: "Swift" }).click();
+  await expect(page.locator("#links a")).toHaveAttribute(
+    "href",
+    "https://github.com/tester/project0",
+  );
+  await page.getByLabel("Sort sample").selectOption("stars");
+  await expect(page.locator("#wheel")).toContainText("50.0%");
+  await page.setViewportSize({ width: 1440, height: 960 });
+  await page.getByLabel("Previous period").check();
+  await expect(page.locator("#chart polyline")).toHaveCount(1);
 });

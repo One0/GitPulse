@@ -1,3 +1,4 @@
+import { calendar, windowUTC } from "./analytics";
 import { validLogin, type Profile, type Repo } from "./profile";
 
 export class LookupError extends Error {
@@ -38,14 +39,21 @@ function repositories(input: unknown, login: string): Repo[] {
     return { name: r.name, stars: count(r.stargazers_count), language };
   });
 }
-const query = `query Top($login:String!){
+const query = `query Profile($login:String!,$from:DateTime!,$to:DateTime!,$activity:Boolean!){
  user(login:$login){
+ contributionsCollection(from:$from,to:$to) @include(if:$activity){
+ contributionCalendar{weeks{contributionDays{date contributionCount}}}
+ }
  repositories(first:5,privacy:PUBLIC,ownerAffiliations:[OWNER],orderBy:{field:STARGAZERS,direction:DESC}){
  nodes{name private:isPrivate owner{login} stargazers_count:stargazerCount}
  }}}`;
 const limit = () =>
   new LookupError(429, "Request limit reached. Try again later.", 60);
-export function createLookup(request: typeof fetch, token?: string) {
+export function createLookup(
+  request: typeof fetch,
+  token?: string,
+  activity = false,
+) {
   const cache = new Map<string, { expires: number; value: Promise<Profile> }>();
   let reset = 0,
     used = 0,
@@ -116,27 +124,35 @@ export function createLookup(request: typeof fetch, token?: string) {
     const login = u.login,
       repos = repositories(items, login);
     let top: Repo[] | null = null;
+    let days: Profile["calendar"] = null;
     if (token) {
+      const range = windowUTC(new Date());
       try {
         const result = record(
           await json(
             "graphql",
-            JSON.stringify({ query, variables: { login } }),
+            JSON.stringify({ query, variables: { login, ...range, activity } }),
           ),
         );
-        if (!result.errors)
-          top = repositories(
-            record(record(record(result.data).user).repositories).nodes,
-            login,
-          );
+        const user = record(record(result.data).user);
+        if (activity && user.contributionsCollection) {
+          const collection = record(user.contributionsCollection);
+          if (collection.contributionCalendar)
+            days = calendar(
+              record(collection.contributionCalendar).weeks,
+              range.from,
+            );
+        }
+        top = repositories(record(user.repositories).nodes, login);
       } catch {
-        /* Optional ranking. REST data remains useful during GraphQL outages. */
+        /* Optional enrichment. REST data remains useful during GraphQL outages. */
       }
     }
     return {
       login,
       repos,
       top,
+      calendar: days,
       count: count(u.public_repos),
       followers: count(u.followers),
       following: count(u.following),

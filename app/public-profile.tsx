@@ -1,3 +1,4 @@
+import { Analytics } from "./analytics";
 import { useState } from "react";
 import { validLogin, type Profile } from "../lib/profile";
 import { Wave } from "./dashboard";
@@ -13,10 +14,6 @@ export function PublicProfile({
   const list = sort
     ? [...data.repos].sort((a, b) => b.stars - a.stars)
     : data.repos;
-  const languages = new Map<string, number>();
-  for (const r of list)
-    if (r.language)
-      languages.set(r.language, (languages.get(r.language) ?? 0) + 1);
   return (
     <div className="aurora remote">
       <section className="hero">
@@ -42,6 +39,7 @@ export function PublicProfile({
           </article>
         ))}
       </div>
+      <Analytics key={data.login + data.sampledAt} data={data} />
       <div className="breakdown">
         <article>
           <div className="row">
@@ -68,19 +66,6 @@ export function PublicProfile({
           {!list.length && <p>No public repositories to display.</p>}
         </article>
         <div>
-          <article>
-            <h2>Primary languages</h2>
-            <p>Repositories in this sample</p>
-            {!languages.size && <small>No language data.</small>}
-            {[...languages]
-              .sort((a, b) => b[1] - a[1])
-              .map(([lang, n]) => (
-                <p className="row" key={lang}>
-                  {lang}
-                  <span>{n}</span>
-                </p>
-              ))}
-          </article>
           <article>
             <h2>Top stars</h2>
             <p>
