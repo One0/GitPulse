@@ -1,0 +1,392 @@
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+* {
+  box-sizing: border-box;
+}
+body {
+  --bg: #090b14;
+  --card: #111422;
+  --ink: #f6f6ff;
+  --dim: #a5abc4;
+  --line: #282c40;
+  --a: #ae92ff;
+  --b: #43e4dc;
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    15px Arial,
+    sans-serif;
+}
+header,
+.row,
+footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+button,
+select {
+  font: inherit;
+  font-size: 13px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 10px 14px;
+  background: var(--card);
+  color: inherit;
+  cursor: pointer;
+}
+button:hover,
+select:hover {
+  outline: 1px solid var(--a);
+}
+main {
+  width: min(1120px, 93%);
+  margin: auto;
+}
+header {
+  padding: 25px 0;
+}
+strong {
+  font: bold 23px Arial;
+  letter-spacing: -1px;
+  margin-right: auto;
+}
+strong svg {
+  vertical-align: middle;
+  margin-right: 8px;
+}
+small,
+footer,
+label {
+  color: var(--dim);
+  font: 12px monospace;
+}
+article {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 25px;
+  min-width: 0;
+}
+h1 {
+  font-size: clamp(54px, 7vw, 88px);
+  letter-spacing: -0.07em;
+  margin: 10px 0;
+}
+h2 {
+  font-size: 18px;
+  margin: 0;
+  letter-spacing: -0.4px;
+}
+p {
+  color: var(--dim);
+}
+em {
+  color: var(--a);
+  font: bold 12px monospace;
+  letter-spacing: 1.6px;
+}
+.primary {
+  background: var(--a);
+  border: none;
+  color: var(--bg);
+  font-weight: bold;
+  padding: 13px 19px;
+  margin-top: 8px;
+}
+b {
+  display: block;
+  font-size: 32px;
+  letter-spacing: -1px;
+  margin-top: 9px;
+}
+footer {
+  padding: 12px 0 30px;
+}
+@media (max-width: 720px) {
+  article {
+    padding: 17px;
+  }
+  header small {
+    display: none;
+  }
+  b {
+    font-size: 26px;
+  }
+  small {
+    font-size: 11px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes appear {
+    from {
+      transform: translateX(12%);
+      opacity: 0;
+    }
+  }
+}
+body {
+  --bg: #080b13;
+  --card: #101521;
+  --line: #232d40;
+  --b: #51ebcd;
+  background:
+    radial-gradient(ellipse at 74% 0%, #191434, transparent 55%), var(--bg);
+}
+main {
+  max-width: 1160px;
+}
+header {
+  padding: 21px 0;
+}
+header a {
+  text-decoration: none;
+  color: var(--dim);
+  margin-right: 22px;
+  font-size: 14px;
+}
+header a:hover {
+  color: white;
+}
+header small {
+  color: var(--b);
+  margin-right: 10px;
+}
+h1 {
+  font-size: clamp(48px, 5vw, 70px);
+  margin: 9px 0 5px;
+}
+em {
+  color: var(--b);
+  font-size: 11px;
+}
+.primary {
+  background: #c2afff;
+  padding: 12px 18px;
+}
+article {
+  border-radius: 16px;
+  padding: 22px;
+}
+input {
+  accent-color: var(--b);
+  width: 18px;
+  height: 18px;
+}
+@media (max-width: 850px) {
+  header a {
+    display: none;
+  }
+}
+[hidden] {
+  display: none !important;
+}
+.heading {
+  margin: 18px 0 24px;
+}
+.heading h1 {
+  font-size: 44px;
+  margin: 6px 0;
+}
+.work {
+  display: grid;
+  grid-template-columns: 290px minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+.quiet {
+  border: none;
+  color: var(--a);
+  padding: 4px;
+}
+h3 {
+  font-size: 13px;
+  font-weight: 500;
+  color: #bdc6de;
+  margin: 23px 0 12px;
+}
+.themes {
+  display: flex;
+  gap: 10px;
+}
+.themes button {
+  flex: 1;
+  padding: 7px 7px 10px;
+}
+.themes span {
+  display: block;
+  height: 43px;
+  border-radius: 5px;
+  margin-bottom: 8px;
+  background:
+    repeating-radial-gradient(
+      ellipse at 85% 180%,
+      transparent 0 5px,
+      #baaaff88 6px 7px
+    ),
+    linear-gradient(130deg, #171534, #7946be, #35cabb);
+}
+.themes button + button span {
+  background:
+    repeating-linear-gradient(90deg, transparent 0 5px, #0b1614 5px 8px),
+    linear-gradient(160deg, #102820, #91ef73);
+}
+.themes [aria-pressed="true"] {
+  border-color: var(--a);
+  background: #292341;
+}
+#language {
+  width: 100%;
+}
+#fields label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font: 14px Arial;
+  color: #edf0fd;
+  border-top: 1px solid var(--line);
+  padding: 12px 0;
+  cursor: pointer;
+}
+#fields input {
+  appearance: none;
+  cursor: pointer;
+  width: 35px;
+  height: 20px;
+  border-radius: 12px;
+  background: #353f57;
+  margin: 0;
+}
+#fields input:before {
+  content: "";
+  display: block;
+  width: 14px;
+  height: 14px;
+  margin: 3px;
+  background: white;
+  border-radius: 50%;
+}
+#fields input:checked {
+  background: #7956cd;
+}
+#fields input:checked:before {
+  transform: translateX(15px);
+}
+.stage {
+  background:
+    radial-gradient(#293047 1px, transparent 1px) 0 0/14px 14px,
+    #0a0e19;
+  margin: 17px 0;
+  padding: 4% 7%;
+  border-radius: 11px;
+}
+.stage img {
+  display: block;
+  width: 100%;
+  height: auto;
+  box-shadow: 0 12px 24px #0005;
+  border-radius: 4% / 8%;
+}
+#save {
+  text-decoration: none;
+  cursor: pointer;
+  margin: 0;
+  font-size: 14px;
+}
+.embed {
+  margin-top: 16px;
+}
+.embed p {
+  font-size: 14px;
+  line-height: 1.45;
+  margin: 12px 0;
+}
+textarea {
+  width: 100%;
+  resize: vertical;
+  min-height: 60px;
+  background: #090e18;
+  color: var(--b);
+  font: 13px/1.5 monospace;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  margin-bottom: 10px;
+  overflow-wrap: anywhere;
+}
+#status {
+  color: var(--b);
+}
+.right {
+  min-width: 0;
+}
+header {
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 15px;
+}
+@media (max-width: 760px) {
+  .work,
+  .right {
+    display: contents;
+  }
+  #studio {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .heading {
+    margin: 0;
+  }
+  .heading h1 {
+    font-size: 30px;
+  }
+  .heading em {
+    font-size: 9px;
+  }
+  .preview {
+    order: 1;
+  }
+  #options {
+    order: 2;
+  }
+  .embed {
+    order: 3;
+    margin: 0;
+  }
+  .stage {
+    padding: 0;
+  }
+  .work article {
+    padding: 14px;
+  }
+  .preview small {
+    font-size: 10px;
+  }
+  #save {
+    font-size: 12px;
+    padding: 11px;
+  }
+  .heading button {
+    padding: 8px;
+  }
+}
+
+#save {
+  display: inline-block;
+}
+.stage img {
+  max-width: 100%;
+}
+input:focus-visible,
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--b);
+}
+.heading a {
+  color: var(--a);
+  text-underline-offset: 4px;
+}

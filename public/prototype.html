@@ -1,0 +1,123 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>GitPulse • Card Studio V5</title>
+<style>
+*{box-sizing:border-box}body{--bg:#090b14;--card:#111422;--ink:#f6f6ff;--dim:#a5abc4;--line:#282c40;--a:#ae92ff;--b:#43e4dc;margin:0;background:var(--bg);color:var(--ink);font:15px Arial,sans-serif}
+body.B{--bg:#f4f1e8;--card:#fffdf6;--ink:#172e29;--a:#c44121;--b:#137660;--line:#ccc9bd;--dim:#59635c}
+body.C{--bg:#0b100f;--card:#101815;--ink:#edfff1;--a:#bafa58;--b:#54dbb0;--line:#304139;--dim:#9aac9f;font-family:monospace}
+nav,header,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}nav{justify-content:center;background:#191a20;padding:9px;color:white}button,select{font:inherit;font-size:13px;border:1px solid var(--line);border-radius:9px;padding:10px 14px;background:var(--card);color:inherit;cursor:pointer}nav button{background:transparent;border:none;color:#ccc}nav .on{background:white;color:#111}button:hover,select:hover{outline:1px solid var(--a)}main{width:min(1120px,93%);margin:auto}header{padding:25px 0}strong{font:bold 23px Arial;letter-spacing:-1px;margin-right:auto}strong svg{vertical-align:middle;margin-right:8px}small,footer,label{color:var(--dim);font:12px monospace}section,article,dialog{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:25px;min-width:0}section{position:relative;overflow:hidden;padding:38px;background:radial-gradient(ellipse at 75% 100%,#49308c77,transparent 58%),var(--card)}section>*:not(svg){position:relative}section svg{position:absolute;width:62%;height:100%;right:0;top:0}h1{font-size:clamp(54px,7vw,88px);letter-spacing:-.07em;margin:10px 0}h2{font-size:18px;margin:0;letter-spacing:-.4px}p{color:var(--dim)}em{color:var(--a);font: bold 12px monospace;letter-spacing:1.6px}.primary{background:var(--a);border:none;color:var(--bg);font-weight:bold;padding:13px 19px;margin-top:8px}
+.grid,.stats{display:grid;grid-template-columns:2fr 1fr;gap:15px;margin:15px 0}.stats{grid-template-columns:repeat(4,1fr)}b{display:block;font-size:32px;letter-spacing:-1px;margin-top:9px}.map{display:grid;grid-template-rows:repeat(7,1fr);grid-auto-flow:column;gap:3px;margin:18px 0 10px}.map i{height:clamp(10px,1.5vw,22px);border-radius:2px;background:var(--line)}.map i:hover{outline:2px solid var(--ink)}.bar{display:flex;gap:3px;height:12px;border-radius:5px;overflow:hidden;margin:22px 0}.lang{margin-top:13px;font-size:14px}.repo{display:flex;width:100%;justify-content:space-between;padding:15px 0;border:none;border-top:1px solid var(--line);margin-top:13px;border-radius:0;font:inherit}.repo span{color:var(--b)}footer{padding:12px 0 30px}
+@media(max-width:720px){body .grid,body.B .grid,body.C .grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}section,article{padding:17px}section svg{right:-19%;opacity:.68}nav{gap:2px}nav button{padding:9px}header small{display:none}.map{gap:2px}b{font-size:26px}small{font-size:11px}}
+@media(prefers-reduced-motion:no-preference){section svg{animation:appear .6s ease-out}@keyframes appear{from{transform:translateX(12%);opacity:0}}}
+body{--bg:#080b13;--card:#101521;--line:#232d40;--b:#51ebcd;background:radial-gradient(ellipse at 74% 0%,#191434,transparent 55%),var(--bg)}
+main{max-width:1160px}header{padding:21px 0}header a{text-decoration:none;color:var(--dim);margin-right:22px;font-size:14px}header a:hover{color:white}header small{color:var(--b);margin-right:10px}
+section{padding:30px 36px;background:radial-gradient(ellipse at 70% 55%,#332661,transparent 54%),linear-gradient(115deg,#16172d,#0c1020);border-color:#393659}
+section svg{width:69%}h1{font-size:clamp(48px,5vw,70px);margin:9px 0 5px}section h2{color:#d8dbef;font-weight:400}section p{font:13px monospace}em{color:var(--b);font-size:11px}.primary{background:#c2afff;padding:12px 18px}
+.stats article{padding:19px 22px;position:relative;overflow:hidden}.stats svg{position:absolute;right:13px;bottom:15px;width:40%;height:44px}.stats b{font-size:29px}article{border-radius:16px;padding:22px}#health{background:linear-gradient(115deg,#12182a,#0d1620);border-color:#303956}
+.panel{display:grid;grid-template-columns:30% 1fr;gap:26px;margin-top:18px}.tab{width:100%;margin-bottom:5px;padding:14px;background:transparent;border-color:transparent;text-align:left;font-size:15px}.tab[aria-pressed=true]{background:#272444;border-color:#55478a}.tab span{color:var(--a);font:14px monospace}
+#score{display:flex;align-items:center;gap:24px;border-left:1px solid var(--line);padding-left:26px}.ring{width:112px;height:112px;border-radius:100%;display:grid;place-items:center;flex:none;background:conic-gradient(var(--b) var(--value),#263349 0)}.ring div{background:#111826;width:98px;height:98px;border-radius:100%;text-align:center;padding-top:13px}.ring b{margin:8px 0 2px}
+.todo{flex:1}.todo p{margin:7px 0;line-height:1.45;font-size:14px}.todo button{color:var(--b);background:#10282b;border-color:#245050;margin-top:6px}.todo small{display:block;margin:7px 0}.task{display:flex;align-items:center;gap:10px;color:var(--ink);font:15px Arial;padding:12px 0;border-bottom:1px solid var(--line)}.task span{margin-left:auto;color:var(--b)}input{accent-color:var(--b);width:18px;height:18px}#plan{color:var(--b);font:16px monospace}dialog{max-height:88vh}#awards{display:flex;align-items:center;gap:14px}#awards .repo{border:1px solid var(--line);border-radius:10px;margin:0;padding:14px;color:#d9caff;font-size:14px}#awards h2{margin-right:20px}
+@media(max-width:850px){header a{display:none}.panel{grid-template-columns:1fr;gap:12px}#score{border:none;padding:0;gap:14px}#awards{display:grid}.stats svg{width:29%;height:28px;right:6px}.stats article{padding:16px}.stats b{font-size:22px}section{padding:22px}.ring{width:82px;height:82px}.ring div{width:72px;height:72px;padding:3px}.ring b{font-size:25px}#health .row small{font-size:10px}section svg{width:80%;right:-26%}.tab{padding:10px}.map{gap:2px}}
+[hidden]{display:none!important}.heading{margin:18px 0 24px}.heading h1{font-size:44px;margin:6px 0}.work{display:grid;grid-template-columns:290px minmax(0,1fr);gap:20px;align-items:start}.quiet{border:none;color:var(--a);padding:4px}h3{font-size:13px;font-weight:500;color:#bdc6de;margin:23px 0 12px}.themes{display:flex;gap:10px}.themes button{flex:1;padding:7px 7px 10px}.themes span{display:block;height:43px;border-radius:5px;margin-bottom:8px;background:repeating-radial-gradient(ellipse at 85% 180%,transparent 0 5px,#baaaff88 6px 7px),linear-gradient(130deg,#171534,#7946be,#35cabb)}.themes button+button span{background:repeating-linear-gradient(90deg,transparent 0 5px,#0b1614 5px 8px),linear-gradient(160deg,#102820,#91ef73)}.themes [aria-pressed=true]{border-color:var(--a);background:#292341}#language{width:100%}#fields label{display:flex;align-items:center;justify-content:space-between;font:14px Arial;color:#edf0fd;border-top:1px solid var(--line);padding:12px 0;cursor:pointer}#fields input{appearance:none;cursor:pointer;width:35px;height:20px;border-radius:12px;background:#353f57;margin:0}#fields input:before{content:'';display:block;width:14px;height:14px;margin:3px;background:white;border-radius:50%}#fields input:checked{background:#7956cd}#fields input:checked:before{transform:translateX(15px)}.stage{background:radial-gradient(#293047 1px,transparent 1px) 0 0/14px 14px,#0a0e19;margin:17px 0;padding:4% 7%;border-radius:11px}.stage img{display:block;width:100%;height:auto;box-shadow:0 12px 24px #0005;border-radius:4% / 8%}#save{text-decoration:none;cursor:pointer;margin:0;font-size:14px}.embed{margin-top:16px}.embed p{font-size:14px;line-height:1.45;margin:12px 0}textarea{width:100%;resize:vertical;min-height:60px;background:#090e18;color:var(--b);font:13px/1.5 monospace;padding:10px;border:1px solid var(--line);border-radius:9px;margin-bottom:10px;overflow-wrap:anywhere}#status{color:var(--b)}.right{min-width:0}header{border-bottom:1px solid var(--line);margin-bottom:15px}
+@media(max-width:760px){.work,.right{display:contents}#studio{display:flex;flex-direction:column;gap:14px}.heading{margin:0}.heading h1{font-size:30px}.heading em{font-size:9px}.preview{order:1}#options{order:2}.embed{order:3;margin:0}.stage{padding:0}.work article{padding:14px}.preview small{font-size:10px}#save{font-size:12px;padding:11px}.heading button{padding:8px}}
+</style>
+<main><header><strong><svg width="35" height="32"><path d="M0 16H8L14 3L21 29L27 16H35" fill="none" stroke="var(--a)" stroke-width="4"/></svg>GitPulse</strong><a href="#health">Repository health</a><a href="#activity">Activity</a><a href="#awards">Achievements</a><small>● DEMO</small><select aria-label="Demo profile" onchange="selected=0;profile=this.selectedIndex;render();update()"><option>@One0</option><option>@nova-dev</option></select></header>
+<div id="studio">
+<div class="row heading"><div><em>GITPULSE &nbsp; / &nbsp; PROFILE TOOLS</em><h1>Card Studio<span style="color:var(--b)">.</span></h1></div><button onclick="showCard(false)">← Dashboard</button></div>
+<div class="work">
+<article id="options"><div class=row><h2>Customize</h2><button class=quiet onclick="resetStudio()">Reset ↺</button></div>
+<h3>Theme</h3><div class=themes><button onclick="skin=0;update()"><span></span>Aurora</button><button onclick="skin=1;update()"><span></span>Console</button></div>
+<h3>Card language</h3><select id=language onchange="update()" aria-label="Card language"><option value="en">English</option><option value="pl">Polski</option></select>
+<h3>Show on card</h3><div id=fields></div>
+</article>
+<div class=right>
+<article class=preview><div class=row><h2>Live preview</h2><small>STANDARD · 900 × 420</small></div>
+<div class=stage><img id=card alt="Profile card preview"></div>
+<div class=row><small id=meta></small><a id=save class=primary>↓ &nbsp; Download SVG</a></div></article>
+<article class=embed><div class=row><h2>Embed in README</h2><select aria-label="Embed type" id=mode onchange="embed()"><option value="file">Local SVG</option><option value="api">Dynamic URL · demo</option></select></div>
+<p id=help></p><textarea id=code readonly aria-label="Markdown" onclick="this.select()"></textarea>
+<div class=row><div><button onclick="copyCode(false)">Copy Markdown</button> <button id=direct onclick="copyCode(true)">Copy URL</button></div><small id=status role=status></small></div>
+</article></div></div></div>
+<div id="dash"></div><footer>GitPulse / Card Studio V5 <span>Simulated data · Decorative signal bars · 2026</span></footer></main>
+<dialog><div class=row><h2 id="title"></h2><button onclick="this.closest('dialog').close()">Close ×</button></div><div id="detail"></div></dialog>
+<script>
+let profile=0,v=0,days=182;
+const get=id=>document.getElementById(id),pick=(a,b)=>profile?b:a, nameOf=()=>pick('One0','nova-dev'),role=()=>pick('Security Architect','Frontend Artist'),repos=()=>pick([['TaskFlow',90],['AgentForge',80],['SecForge',65]],[['Prism',95],['Orbit',85],['Palette',70]])
+let selected=0;
+function art(){
+let s='<svg aria-hidden="true" viewBox="0 0 760 280" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="wave"><stop stop-color="#8560ff" stop-opacity="0"/><stop offset=".35" stop-color="#996aff"/><stop offset=".65" stop-color="#8aabff"/><stop offset="1" stop-color="#35ffcc"/></linearGradient><pattern id="dots" width="17" height="17" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r=".9" fill="#aaaaff" opacity=".29"/></pattern></defs><rect width="760" height="280" fill="url(#dots)"/>';
+for(let i=0;i<62;i++){
+let d='';
+for(let x=0;x<=770;x+=5){
+let y=148+(i-31)*1.8+Math.sin(x/79+i*.043+profile)*75*Math.sin(x/315)+Math.cos(x/44-i*.023)*28;
+d+=(x?'L':'M')+x+' '+y.toFixed(1)}
+s+='<path d="'+d+'" stroke="url(#wave)" stroke-width="'+(i%12?0.85:1.6)+'" opacity="'+(i%12?.58:1)+'" fill="none"/>'}
+return s+'</svg>'}
+function spark(i){return '<svg aria-hidden="true" viewBox="0 0 105 40">'+Array.from({length:21},(_,j)=>{let h=5+Math.abs(Math.sin(j*.52+i)*Math.cos(j*2.7))*30;return '<rect x="'+j*5+'" y="'+(39-h)+'" width="3" height="'+h+'" rx="1" opacity="'+(.25+j*.035)+'" fill="var(--'+(i%2?'a':'b')+')"/>'}).join('')+'</svg>'}
+function render(){
+let data=Array.from({length:days},(_,i)=>{let n=i-days+183;return n>182-pick(24,12)?1+n%8:n===182-pick(24,12)?0:Math.floor(10*Math.pow(Math.sin(n*17.71+profile+n*n*.35),4))}),sum=data.reduce((a,b)=>a+b),langs=pick(['Python','TypeScript','Swift','Other'],['TypeScript','CSS','JavaScript','Other']),pct=pick([48,32,14,6],[52,26,15,7]),colors=['var(--a)','var(--b)','#e99c52','#85879b'];
+get('dash').innerHTML=`<section>${art()}<em>LEVEL ${pick(17,12)} &nbsp; / &nbsp; ${pick('4,820','3,210')} XP</em><h1>${nameOf()}</h1><h2>${role()}</h2><p>${langs.slice(0,3).join(' &nbsp;·&nbsp; ')}</p><button class=primary onclick="showCard()">Card Studio ↗</button></section>
+<div class=stats>${['Repositories','Stars received','Pull requests','Current streak'].map((x,i)=>'<article><small>'+x+'</small><b>'+pick([18,142,86,'24 days'],[12,315,57,'12 days'])[i]+'</b>'+spark(i)+'</article>').join('')}</div>
+<article id=health><div class=row><h2>Repository health</h2><small>03 REPOS / DEMO CHECKLIST</small></div><div class=panel><div id=tabs></div><div id=score></div></div></article>
+<div class=grid id=activity><article><div class=row><h2>Activity</h2><select aria-label="Period" onchange="days=+this.value;render()"><option value="182">26 weeks</option><option value="84" ${days===84?'selected':''}>12 weeks</option></select></div><p>${sum} contributions · ending Dec 20</p><div class=map style="grid-template-columns:repeat(${days/7},1fr)">${data.map((n,i)=>'<i onclick="get(\'hint\').textContent=this.title" title="'+new Date(Date.UTC(2026,11,21-days+i)).toISOString().slice(5,10)+' · '+n+' contributions" style="background:color-mix(in srgb,var(--b) '+(n?20+n*8:0)+'%,var(--line))"></i>').join('')}</div><small id=hint>Tap a day for details</small></article>
+<article id=dna><h2>Language DNA</h2><div class=bar>${pct.map((n,i)=>'<div style="width:'+n+'%;background:'+colors[i]+'"></div>').join('')}</div>${langs.map((l,i)=>'<div class="row lang"><span><span style="color:'+colors[i]+'">●</span> '+l+'</span>'+pct[i]+'%</div>').join('')}</article>
+</div><article id=awards><h2>Achievements</h2>${['✦  Polyglot','✧  Star Collector','ϟ  On Fire'].map((x,i)=>'<button class=repo onclick="badge('+i+')">'+x+'<span>✓</span></button>').join('')}</article>`;health()}
+function modal(t,d){get('title').textContent=t;get('detail').innerHTML=d;document.querySelector('dialog').showModal()}
+function badge(i){modal(['Polyglot','Star Collector','On Fire'][i],'<p>Unlocked · '+['Use at least five languages across public repositories.','Collect 50 stars across public repositories.','Contribute for seven consecutive days.'][i]+'</p>')}
+const checks=[['README',15],['License',10],['Security policy',10],['Contributing guide',10],['CI workflow',15],['Automated tests',15],['Dependabot',10],['Pull request template',5],['Issue templates',5],['Changelog',5]]
+const tips={2:'Document how to report vulnerabilities privately in SECURITY.md.',4:'Add a GitHub Actions workflow to run checks on pull requests.',5:'Add a regression test for the main user flow and run it in CI.',6:'Add .github/dependabot.yml to schedule dependency updates.',8:'Create a bug report form under .github/ISSUE_TEMPLATE/.'}
+function gaps(){return pick([[6],[2,6],[5,2,6]],[[8],[5],[4,5]])[selected]}
+function health(){
+get('tabs').innerHTML=repos().map(([r,n],i)=>`<button class="row tab" aria-pressed="${selected===i}" onclick="selected=${i};health();get('tabs').children[selected].focus()">${r}<span>${n}/100</span></button>`).join('')
+let [r,n]=repos()[selected],i=gaps()[0]
+get('score').innerHTML=`<div class=ring style="--value:${n}%"><div><b>${n}</b><small>/ 100</small></div></div><div class=todo aria-live=polite><em>${r} · ${10-gaps().length}/10 CHECKS PASSED</em><h2 style="margin-top:9px">${checks[i][0]} <small>+${checks[i][1]} pts</small></h2><p>${tips[i]}</p><button onclick="report()">Explore checklist ↗</button></div>`}
+function report(){modal(repos()[selected][0]+' · Checklist','<p>Select missing items to preview your score. This simulation does not change GitHub or assess code security.</p><div id=plan aria-live=polite></div>'+checks.map(([r,n],i)=>`<label class=task><input type=checkbox value="${n}" onchange="preview()" ${gaps().includes(i)?'':'checked disabled'}>${r}<span>${n} pts</span></label>${gaps().includes(i)?'<p>'+tips[i]+'</p>':''}`).join(''));preview()}
+function preview(){get('plan').textContent='Projected score · '+Array.from(document.querySelectorAll('input:checked')).reduce((a,b)=>a+Number(b.value),0)+'/100'}
+let skin=0,objectURL='',api='',markdown='';
+const keys=['rank','stars','repos','streak','health','languages'];
+get('fields').innerHTML=['Level & XP','Stars','Repositories','Current streak','Profile health¹','Top languages'].map((l,i)=>`<label>${l}<input type=checkbox checked id="opt-${keys[i]}" onchange="update()"></label>`).join('')+'<small>¹ Mean score of three demo repos.</small>';
+function showCard(open=true){
+get('studio').hidden=!open;get('dash').hidden=open;
+document.querySelectorAll('header a').forEach(el=>el.hidden=open);
+if(open)update();window.scrollTo(0,0)
+}
+function resetStudio(){skin=0;get('language').value='en';get('mode').value='file';keys.forEach(k=>get('opt-'+k).checked=true);update()}
+function update(){
+document.querySelectorAll('.themes button').forEach((el,i)=>el.setAttribute('aria-pressed',i===skin));
+const theme=skin?'console':'aurora',lang=get('language').value,pl=lang==='pl',on=k=>get('opt-'+k).checked;
+const fg=skin?'#bbfb80':'#52efdc',accent=skin?'#4de9b5':'#bfa3ff',dim=skin?'#9ebbad':'#b3bed9',face=skin?'monospace':'Arial, sans-serif';
+const txt=(x,y,size,color,str,weight=500)=>`<text x="${x}" y="${y}" font-family="${face}" font-weight="${weight}" font-size="${size}" fill="${color}">${str}</text>`;
+let art='';
+for(let i=0;i<42;i++){
+let h=12+Math.abs(Math.sin(i*.18)*Math.cos(i*.47))*153;
+art+=skin?`<rect x="${509+i*9}" y="${142-h/2}" width="5" height="${h.toFixed(1)}" fill="url(#ink)" opacity=".8"/>`:`<path d="M398 ${188+i} C555 ${175-i*5} 584 ${-94+i*8} 705 ${112+i*2} S840 ${224-i*6} 960 44" fill="none" stroke="url(#ink)" opacity=".76"/>`
+}
+let svg=`<svg xmlns="http://www.w3.org/2000/svg" width="900" height="420" viewBox="0 0 900 420" xml:lang="${lang}"><title>GitPulse · ${nameOf()} · Demo</title><defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="${skin?'#10241c':'#24204c'}"/><stop offset="1" stop-color="${skin?'#070e0d':'#0a1020'}"/></linearGradient><linearGradient id="ink" x2="${skin?0:1}" y2="${skin?1:0}"><stop stop-color="${accent}" stop-opacity="${skin?1:0}"/><stop offset=".5" stop-color="${skin?fg:'#a882ff'}"/><stop offset="1" stop-color="${fg}"/></linearGradient><clipPath id="frame"><rect width="900" height="420" rx="26"/></clipPath></defs><g clip-path="url(#frame)"><rect width="900" height="420" fill="url(#bg)"/>${art}<path d="M42 47h10l6-14 10 27 7-13h10" stroke="${fg}" stroke-width="4" fill="none"/>${txt(96,54,23,'white','GitPulse',700)}${txt(206,53,16,dim,'/ DEMO')}${txt(42,151,70,'white',nameOf(),700)}${txt(44,194,26,fg,pl?pick('Architekt bezpieczeństwa','Artysta frontendu'):role())}`;
+if(on('rank'))svg+=txt(44,235,19,accent,(pl?'POZIOM ':'LEVEL ')+pick('17   ·   4 820 XP','12   ·   3 210 XP'),700);
+let metrics=[[pl?'Gwiazdki':'Stars',pick(142,315)],[pl?'Repozytoria':'Repositories',pick(18,12)],[pl?'Seria':'Streak',pick(24,12)+(pl?' dni':' days')],[pl?'Ocena repo':'Repo health',Math.round(repos().reduce((s,r)=>s+r[1],0)/3)+'/100']].filter((_,i)=>on(keys[i+1]));
+if(metrics.length)svg+='<path d="M44 261H856" stroke="#ffffff" opacity=".18"/>';
+metrics.forEach(([label,val],i)=>{let x=44+i*812/metrics.length;svg+=txt(x,309,32,'white',val,700)+txt(x,339,19,dim,label)});
+if(on('languages'))svg+=txt(44,391,20,accent,pick('Python   ·   TypeScript   ·   Swift','TypeScript   ·   CSS   ·   JavaScript'),600);
+svg+='</g></svg>';
+if(objectURL)URL.revokeObjectURL(objectURL);
+objectURL=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml;charset=utf-8'}));
+get('card').src=get('save').href=objectURL;
+get('save').download='GitPulse-'+nameOf()+'-'+theme+'-'+lang+'.svg';
+get('meta').textContent='@'+nameOf()+' / '+theme.toUpperCase();
+api='https://example.com/api/card/'+nameOf()+'?theme='+theme+'&language='+lang+keys.map(k=>'&show_'+k+'='+on(k)).join('');
+embed()
+}
+function embed(){
+const live=get('mode').value==='api';
+get('direct').hidden=!live;
+get('help').textContent=live?'Example only. The API is offline. This URL will not render a card.':'Save the SVG beside README.md, then paste this Markdown. Download again after changing settings.';
+get('code').rows=live?5:2;
+get('code').value=markdown='![GitPulse · '+nameOf()+']('+(live?api:'./'+get('save').download)+')';
+get('status').textContent=''
+}
+async function copyCode(direct){
+let value=direct?api:markdown,field=get('code');field.value=value;
+try{await navigator.clipboard.writeText(value)}catch{
+field.focus();field.select();if(!document.execCommand('copy')){get('status').textContent='Press ⌘C or Ctrl+C';return}}
+field.value=markdown;get('status').textContent=direct?'URL copied ✓':'Markdown copied ✓'
+}
+render();showCard()
+</script></html>
