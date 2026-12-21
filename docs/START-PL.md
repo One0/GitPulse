@@ -11,7 +11,7 @@ npm run test:e2e
 npm run dev
 ```
 
-Otwórz http://localhost:3000. Po sprawdzeniu aplikacji zatrzymaj serwer skrótem Control+C. Dane są przykładowe. Do uruchomienia projektu nie potrzebujesz tokenu.
+Otwórz http://localhost:3000. Po sprawdzeniu aplikacji zatrzymaj serwer skrótem Control+C. Tryb Demo pokazuje dane przykładowe. Wpisz One0 i wybierz Search GitHub, aby pobrać publiczne dane. Do REST nie potrzebujesz tokenu. Opcjonalny ranking GraphQL opisuje GITHUB.md.
 
 ## Praca na osobnej gałęzi
 

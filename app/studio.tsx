@@ -1,10 +1,13 @@
+import type { Profile } from "../lib/profile";
 import { useState } from "react";
 import Image from "next/image";
 import { defaults, generate, fields, keys, type Options } from "../lib/card";
 export function Studio({
+  live,
   options,
   set,
 }: {
+  live: Profile | null;
   options: Options;
   set: (o: Options) => void;
 }) {
@@ -14,7 +17,7 @@ export function Studio({
     set({ ...options, ...patch });
     notify("");
   };
-  const card = generate(options);
+  const card = generate(options, live);
   const src =
     "data:image/svg+xml;charset=utf-8," + encodeURIComponent(card.svg);
   async function copy(value: string) {
@@ -76,24 +79,30 @@ export function Studio({
           </select>
           <h3>Show on card</h3>
           <div id="fields">
-            {keys.map((k) => (
-              <label key={k}>
-                {fields[k]}
-                <input
-                  type="checkbox"
-                  checked={options.visible.includes(k)}
-                  onChange={(e) =>
-                    change({
-                      visible: e.target.checked
-                        ? [...options.visible, k]
-                        : options.visible.filter((f) => f !== k),
-                    })
-                  }
-                />
-              </label>
-            ))}
+            {keys
+              .filter((k) => !live || k === "repos" || k === "stars")
+              .map((k) => (
+                <label key={k}>
+                  {live && k === "stars" ? "Stars in sample" : fields[k]}
+                  <input
+                    type="checkbox"
+                    checked={options.visible.includes(k)}
+                    onChange={(e) =>
+                      change({
+                        visible: e.target.checked
+                          ? [...options.visible, k]
+                          : options.visible.filter((f) => f !== k),
+                      })
+                    }
+                  />
+                </label>
+              ))}
           </div>
-          <small>Health averages three demo repositories.</small>
+          <small>
+            {live
+              ? "Stars cover " + live.repos.length + " recent repositories."
+              : "Health averages three demo repositories."}
+          </small>
         </article>
         <div className="right">
           <article className="preview">
@@ -112,7 +121,8 @@ export function Studio({
             </div>
             <div className="row">
               <small>
-                @{options.profile} / {options.theme.toUpperCase()}
+                @{live?.login ?? options.profile} /{" "}
+                {options.theme.toUpperCase()}
               </small>
               <a id="save" className="primary" href={src} download={card.file}>
                 ↓ Download SVG
@@ -131,7 +141,7 @@ export function Studio({
                 }}
               >
                 <option value="file">Local SVG</option>
-                <option value="api">Dynamic URL · demo</option>
+                {!live && <option value="api">Dynamic URL · demo</option>}
               </select>
             </div>
             <p>
