@@ -11,7 +11,7 @@ Design a developer profile card, download a standalone SVG and embed it in a Git
 Use Node.js 24 and npm. From the project root run
 
 ```sh
-npm ci
+npm ci --strict-peer-deps
 npm run dev
 ```
 
@@ -36,4 +36,4 @@ The check command runs ESLint, Next.js type generation, TypeScript, Vitest and a
 - [Unit tests](tests/card.test.ts) cover rendering, visibility and link options. [Browser tests](e2e/studio.spec.ts) verify downloads and controls.
 - [Roadmap](docs/ROADMAP.md) tracks work remaining before v1.
 
-See [contributing](CONTRIBUTING.md) and [security](SECURITY.md). A distribution license is pending maintainer selection.
+See [contributing](CONTRIBUTING.md) and [security](SECURITY.md). Licensed under the [MIT License](LICENSE).
