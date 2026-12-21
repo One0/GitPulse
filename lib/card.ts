@@ -1,3 +1,4 @@
+import { profiles, average } from "./demo";
 export const fields = {
   rank: "Level & XP",
   stars: "Stars",
@@ -23,7 +24,7 @@ export const defaults: Options = {
 export function generate({ profile, theme, language: lang, visible }: Options) {
   const pick = <T>(a: T, b: T) => (profile === "One0" ? a : b);
   const nameOf = () => pick("One0", "nova-dev");
-  const role = () => pick("Security Architect", "Frontend Artist");
+  const data = profiles[profile];
   const skin = theme === "console",
     pl = lang === "pl",
     on = (k: Field) => visible.includes(k);
@@ -47,27 +48,21 @@ export function generate({ profile, theme, language: lang, visible }: Options) {
       ? `<rect x="${509 + i * 9}" y="${142 - h / 2}" width="5" height="${h.toFixed(1)}" fill="url(#ink)" opacity=".8"/>`
       : `<path d="M398 ${188 + i} C555 ${175 - i * 5} 584 ${-94 + i * 8} 705 ${112 + i * 2} S840 ${224 - i * 6} 960 44" fill="none" stroke="url(#ink)" opacity=".76"/>`;
   }
-  let svg = `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="420" viewBox="0 0 900 420" xml:lang="${lang}"><title>GitPulse · ${nameOf()} · Demo</title><defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="${skin ? "#10241c" : "#24204c"}"/><stop offset="1" stop-color="${skin ? "#070e0d" : "#0a1020"}"/></linearGradient><linearGradient id="ink" x2="${skin ? 0 : 1}" y2="${skin ? 1 : 0}"><stop stop-color="${accent}" stop-opacity="${skin ? 1 : 0}"/><stop offset=".5" stop-color="${skin ? fg : "#a882ff"}"/><stop offset="1" stop-color="${fg}"/></linearGradient><clipPath id="frame"><rect width="900" height="420" rx="26"/></clipPath></defs><g clip-path="url(#frame)"><rect width="900" height="420" fill="url(#bg)"/>${art}<path d="M42 47h10l6-14 10 27 7-13h10" stroke="${fg}" stroke-width="4" fill="none"/>${txt(96, 54, 23, "white", "GitPulse", 700)}${txt(206, 53, 16, dim, "/ DEMO")}${txt(42, 151, 70, "white", nameOf(), 700)}${txt(44, 194, 26, fg, pl ? pick("Architekt bezpieczeństwa", "Artysta frontendu") : role())}`;
+  let svg = `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="420" viewBox="0 0 900 420" xml:lang="${lang}"><title>GitPulse · ${nameOf()} · Demo</title><defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="${skin ? "#10241c" : "#24204c"}"/><stop offset="1" stop-color="${skin ? "#070e0d" : "#0a1020"}"/></linearGradient><linearGradient id="ink" x2="${skin ? 0 : 1}" y2="${skin ? 1 : 0}"><stop stop-color="${accent}" stop-opacity="${skin ? 1 : 0}"/><stop offset=".5" stop-color="${skin ? fg : "#a882ff"}"/><stop offset="1" stop-color="${fg}"/></linearGradient><clipPath id="frame"><rect width="900" height="420" rx="26"/></clipPath></defs><g clip-path="url(#frame)"><rect width="900" height="420" fill="url(#bg)"/>${art}<path d="M42 47h10l6-14 10 27 7-13h10" stroke="${fg}" stroke-width="4" fill="none"/>${txt(96, 54, 23, "white", "GitPulse", 700)}${txt(206, 53, 16, dim, "/ DEMO")}${txt(42, 151, 70, "white", nameOf(), 700)}${txt(44, 194, 26, fg, pl ? pick("Architekt bezpieczeństwa", "Artysta frontendu") : data.role)}`;
   if (on("rank"))
     svg += txt(
       44,
       235,
       19,
       accent,
-      (pl ? "POZIOM " : "LEVEL ") +
-        pick("17   ·   4 820 XP", "12   ·   3 210 XP"),
+      (pl ? "POZIOM " : "LEVEL ") + data.level,
       700,
     );
   const metrics = [
-    [pl ? "Gwiazdki" : "Stars", pick(142, 315)],
-    [pl ? "Repozytoria" : "Repositories", pick(18, 12)],
-    [pl ? "Seria" : "Streak", pick(24, 12) + (pl ? " dni" : " days")],
-    [
-      pl ? "Ocena repo" : "Repo health",
-      Math.round(
-        pick([90, 80, 65], [95, 85, 70]).reduce((s, r) => s + r, 0) / 3,
-      ) + "/100",
-    ],
+    [pl ? "Gwiazdki" : "Stars", data.stars],
+    [pl ? "Repozytoria" : "Repositories", data.count],
+    [pl ? "Seria" : "Streak", data.streak + (pl ? " dni" : " days")],
+    [pl ? "Ocena repo" : "Repo health", average(data) + "/100"],
   ].filter((_, i) => on(keys[i + 1]));
   if (metrics.length)
     svg += '<path d="M44 261H856" stroke="#ffffff" opacity=".18"/>';
@@ -76,17 +71,7 @@ export function generate({ profile, theme, language: lang, visible }: Options) {
     svg += txt(x, 309, 32, "white", val, 700) + txt(x, 339, 19, dim, label);
   });
   if (on("languages"))
-    svg += txt(
-      44,
-      391,
-      20,
-      accent,
-      pick(
-        "Python   ·   TypeScript   ·   Swift",
-        "TypeScript   ·   CSS   ·   JavaScript",
-      ),
-      600,
-    );
+    svg += txt(44, 391, 20, accent, data.languages.join("   ·   "), 600);
   svg += "</g></svg>";
 
   const file = "GitPulse-" + nameOf() + "-" + theme + "-" + lang + ".svg";

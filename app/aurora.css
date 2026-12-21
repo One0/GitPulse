@@ -1,0 +1,316 @@
+header nav {
+  display: flex;
+  gap: 4px;
+  margin-right: auto;
+}
+nav button,
+.choice {
+  background: transparent;
+  border-color: transparent;
+  color: var(--dim);
+}
+nav [aria-pressed="true"],
+.choice[aria-pressed="true"] {
+  color: var(--ink);
+  background: #292444;
+  border-color: #514379;
+}
+.aurora {
+  display: grid;
+  gap: 16px;
+}
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 32px 38px;
+  border-radius: 20px;
+  border: 1px solid #393659;
+  background:
+    radial-gradient(ellipse at 74% 58%, #382c68, transparent 58%),
+    linear-gradient(115deg, #16172d, #0c1020);
+}
+.hero svg {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 68%;
+  height: 100%;
+  background: radial-gradient(#bbbaff33 1px, transparent 1px) 0 0/19px 19px;
+  mask-image: linear-gradient(90deg, transparent, black 28%);
+}
+.hero > *:not(svg) {
+  position: relative;
+}
+.hero h1 {
+  font-size: clamp(46px, 6vw, 76px);
+  margin: 9px 0 5px;
+}
+.hero h2 {
+  color: #d8dbef;
+  font-weight: 400;
+}
+.hero p,
+.choice span {
+  font: 13px monospace;
+}
+.aurora em,
+.review button,
+.health output {
+  color: var(--b);
+}
+.aurora em {
+  font-size: 11px;
+}
+.metrics,
+.columns,
+.breakdown,
+.badges {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.metrics article {
+  position: relative;
+  padding: 18px 22px;
+}
+.metrics article div {
+  font-size: 23px;
+  font-weight: bold;
+}
+.metrics b {
+  display: inline-block;
+  font-size: 30px;
+}
+.metrics svg {
+  position: absolute;
+  width: 34%;
+  right: 14px;
+  bottom: 15px;
+}
+.columns {
+  grid-template-columns: 30% 1fr;
+  margin-top: 18px;
+}
+.health {
+  background: linear-gradient(110deg, #13182b, #0d1620);
+  border-color: #303956;
+}
+.choice {
+  width: 100%;
+  font-size: 15px;
+  margin-bottom: 4px;
+  padding: 14px;
+}
+.choice span {
+  color: var(--a);
+}
+.review {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding-left: 28px;
+  border-left: 1px solid var(--line);
+}
+.review h2 {
+  margin-top: 9px;
+}
+.aurora p {
+  font-size: 14px;
+  line-height: 1.45;
+  margin: 10px 0;
+}
+.review button {
+  background: #10282b;
+  border-color: #245050;
+}
+.ring {
+  display: grid;
+  place-items: center;
+  width: 108px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  flex: none;
+}
+.ring div {
+  border-radius: 50%;
+  background: #111826;
+  width: 88%;
+  height: 88%;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+}
+.ring b {
+  margin: 0;
+}
+.health dialog {
+  background: var(--card);
+  color: var(--ink);
+  padding: 24px;
+  width: min(460px, 94%);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+}
+.health dialog::backdrop {
+  background: #030511cc;
+}
+.health label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 0;
+  font: 15px Arial;
+  color: var(--ink);
+  border-top: 1px solid var(--line);
+}
+.health input {
+  accent-color: var(--b);
+  width: 18px;
+  height: 18px;
+}
+.health label small {
+  margin-left: auto;
+}
+.health output {
+  display: block;
+  margin: 18px 0;
+  font-family: monospace;
+}
+.breakdown {
+  grid-template-columns: 2fr 1fr;
+}
+.heat {
+  display: grid;
+  grid-template-rows: repeat(7, 1fr);
+  grid-auto-flow: column;
+  gap: 3px;
+  margin: 16px 0;
+}
+.heat button {
+  padding: 0;
+  min-width: 0;
+  height: clamp(12px, 1.5vw, 21px);
+  border: 0;
+  border-radius: 3px;
+}
+.heat button[aria-pressed="true"],
+.heat button:hover {
+  outline: 2px solid white;
+}
+.strip {
+  display: flex;
+  height: 12px;
+  border-radius: 8px;
+  overflow: hidden;
+  gap: 3px;
+  margin: 22px 0;
+}
+.badges {
+  grid-template-columns: auto repeat(3, 1fr);
+  align-items: start;
+}
+.badges h2 {
+  padding-top: 12px;
+}
+.badges details {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 14px;
+  color: #d9caff;
+}
+.badges summary {
+  cursor: pointer;
+}
+.badges summary:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--b);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero svg {
+    animation: wave-in 0.7s ease-out;
+  }
+  @keyframes wave-in {
+    from {
+      transform: translateX(10%);
+      opacity: 0;
+    }
+  }
+}
+@media (max-width: 850px) {
+  .metrics,
+  .badges {
+    grid-template-columns: 1fr 1fr;
+  }
+  .breakdown,
+  .columns {
+    grid-template-columns: 1fr;
+  }
+  .review {
+    border: none;
+    padding: 0;
+    gap: 15px;
+  }
+  .hero svg {
+    right: -15%;
+  }
+  .choice {
+    padding: 10px;
+  }
+}
+@media (max-width: 620px) {
+  header nav {
+    order: 3;
+    width: 100%;
+  }
+  nav button {
+    flex: 1;
+  }
+  .hero {
+    padding: 20px;
+  }
+  .hero svg {
+    opacity: 0.6;
+    right: -24%;
+  }
+  .metrics article {
+    padding: 15px;
+  }
+  .metrics article div,
+  .metrics b {
+    font-size: 21px;
+  }
+  .metrics svg {
+    width: 24%;
+    right: 9px;
+  }
+  .metrics,
+  .aurora {
+    gap: 10px;
+  }
+  .badges {
+    grid-template-columns: 1fr;
+  }
+  .ring {
+    width: 76px;
+  }
+  .ring b {
+    font-size: 24px;
+  }
+  .aurora article {
+    padding: 15px;
+  }
+  .heat {
+    gap: 2px;
+  }
+  .aurora em {
+    letter-spacing: 0.7px;
+  }
+  .review {
+    gap: 12px;
+  }
+  .review button {
+    padding: 10px;
+  }
+  .hero p {
+    font-size: 12px;
+  }
+}
