@@ -3,7 +3,7 @@
 | Mission | Scope | State |
 | --- | --- | --- |
 | 001 | Local foundation, Card Studio fixtures, CI configuration | Published to main |
-| 002 | Port the V5 dashboard, keyboard navigation and shared profile state | Planned |
+| 002 | Port the V5 dashboard, keyboard navigation and shared profile state | Implemented with demo data |
 | 003 | Server-only public GitHub data adapter, validation, caching and rate limits | Planned |
 | 004 | Activity calendar and language breakdown with documented denominators | Planned |
 | 005 | Explainable checklist, scoring and achievements | Planned |
