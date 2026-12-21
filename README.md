@@ -26,12 +26,13 @@ Open [GitPulse](http://localhost:3000), search for a personal GitHub login and s
 | --- | --- | --- |
 | Public profile | GitHub REST | Public repository count, followers and following |
 | Stars and primary languages | GitHub REST | Up to 30 recently updated owned repositories, including forks |
+| Contribution pulse | Optional GitHub GraphQL | Last 13 or 26 completed UTC weeks vs the preceding equal period |
 | Top stars | Optional GitHub GraphQL | Five most starred public repositories |
 | Demo | Local fixtures | Calendar, streaks, badges and a simulated repository checklist |
 
 Primary languages count repositories with a reported language. A project with no reported language contributes to the sample size only. Demo checklist scores do not measure security. The dynamic card URL in demo mode is illustrative.
 
-For the optional ranking, configure the server as described in the [GitHub guide](docs/GITHUB.md). It covers cache lifetime, quotas, errors and live verification.
+For the optional ranking and activity calendar, configure the server as described in the [GitHub guide](docs/GITHUB.md). It covers cache lifetime, quotas, errors and live verification.
 
 ## Verify a change
 

@@ -1,3 +1,4 @@
+import type { Day } from "./analytics";
 export const validLogin = (s: string) =>
   /^[a-z0-9](?:[a-z0-9]|-(?=[a-z0-9])){0,38}$/i.test(s);
 export interface Repo {
@@ -12,5 +13,6 @@ export interface Profile {
   following: number;
   repos: Repo[];
   top: Repo[] | null;
+  calendar?: Day[] | null;
   sampledAt: string;
 }
