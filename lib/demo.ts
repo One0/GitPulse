@@ -1,22 +1,5 @@
-export const checks = [
-  ["README", 15],
-  ["License", 10],
-  ["Security policy", 10],
-  ["Contributing guide", 10],
-  ["CI workflow", 15],
-  ["Automated tests", 15],
-  ["Dependabot", 10],
-  ["Pull request template", 5],
-  ["Issue templates", 5],
-  ["Changelog", 5],
-] as const;
-export const tips: Record<number, string> = {
-  2: "Document how to report vulnerabilities privately in SECURITY.md.",
-  4: "Add a GitHub Actions workflow to run checks on pull requests.",
-  5: "Add a regression test for the main user flow and run it in CI.",
-  6: "Add .github/dependabot.yml to schedule dependency updates.",
-  8: "Create a bug report form under .github/ISSUE_TEMPLATE/.",
-};
+import { score } from "./practices";
+export { checks, score } from "./practices";
 export const profiles = {
   One0: {
     role: "Security Architect",
@@ -44,9 +27,6 @@ export const profiles = {
   },
 };
 export type Demo = typeof profiles.One0;
-export function score(missing: number[]) {
-  return 100 - missing.reduce((sum, id) => sum + checks[id][1], 0);
-}
 export function average(d: Demo) {
   return Math.round(
     d.missing.reduce((sum, m) => sum + score(m), 0) / d.repos.length,

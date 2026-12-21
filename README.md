@@ -20,6 +20,12 @@ npm run dev
 
 Open [GitPulse](http://localhost:3000), search for a personal GitHub login and select **Customize card**. Pick Aurora or Console, choose English or Polish and download the SVG. Save it next to your README and paste the Markdown from Card Studio. Download a new snapshot when the underlying numbers change.
 
+## Repository practices
+
+Search a public profile, select a repository and click **Review repository**. Inspect the paths behind each practice and download an SVG for a completed category. Save it next to your README and copy the Markdown. The badge identifies the commit and stays static. Demo simulations use separate labels and never change a repository.
+
+[Scoring and evidence](docs/PRACTICES.md) explains the ten checks, supported filenames, exclusions and request limits. The score measures file presence only.
+
 ## What the numbers mean
 
 | View | Data source | Scope |
