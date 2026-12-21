@@ -106,3 +106,39 @@ test("rejects malformed user counters", async () => {
   );
   await expect(get("test")).rejects.toMatchObject({ status: 502 });
 });
+test("limits unique lookups but serves a cached profile", async () => {
+  const fetcher = vi.fn(async (url: RequestInfo | URL) => {
+    const login = new URL(String(url)).pathname.split("/")[2];
+    return Response.json(
+      String(url).includes("/repos?") ? [] : { ...user, login },
+    );
+  });
+  const get = createLookup(fetcher);
+  for (let i = 0; i < 20; i++) await get("dev" + i);
+  await expect(get("dev20")).rejects.toMatchObject({ status: 429 });
+  await expect(get("dev0")).resolves.toMatchObject({ login: "dev0" });
+  expect(fetcher).toHaveBeenCalledTimes(40);
+});
+test("drops failed requests without exposing upstream details", async () => {
+  const f = fixture();
+  f.mockRejectedValueOnce(new Error("fake-secret"));
+  const get = createLookup(f);
+  await expect(get("test")).rejects.toMatchObject({
+    status: 502,
+    message: "Cannot reach GitHub. Try again later.",
+  });
+  await expect(get("test")).resolves.toMatchObject({ login: "Test" });
+});
+test("falls back to REST when GraphQL is unavailable", async () => {
+  const get = createLookup(
+    async (url) =>
+      String(url).endsWith("graphql")
+        ? new Response(null, { status: 503 })
+        : fixture()(url),
+    "test-token",
+  );
+  await expect(get("test")).resolves.toMatchObject({
+    top: null,
+    login: "Test",
+  });
+});

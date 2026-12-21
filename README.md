@@ -1,31 +1,39 @@
 # GitPulse
 
-Design a developer profile card, download a standalone SVG and embed it in a GitHub README.
+[![CI](https://github.com/One0/GitPulse/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/One0/GitPulse/actions/workflows/ci.yml)
+[MIT license](LICENSE) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md) · [Roadmap](docs/ROADMAP.md)
 
-![Aurora card with illustrative data](docs/aurora.svg)
+Explore a public GitHub profile and turn its repository statistics into a standalone SVG for your README.
 
-**Mission 003 · GitHub Intelligence** — Next.js App Router, React, strict TypeScript and Tailwind CSS. Starts with demo data. Search for a personal GitHub login to switch to public data. No database or token required for REST.
+![Aurora card showing illustrative developer statistics](docs/aurora.svg)
 
-## Run locally
+## Try it locally
 
-Use Node.js 24 and npm. From the project root run
+Use Node.js 24 and npm. No token is required for public REST lookups.
 
 ```sh
+git clone https://github.com/One0/GitPulse.git
+cd GitPulse
 npm ci --strict-peer-deps
 npm run dev
 ```
 
-Open the [dashboard](http://localhost:3000). In demo mode, select a repository and explore its checklist. Changes in the dialog are hypothetical and reset on reopening. Use arrow keys on the calendar to move by day or week. Open Card Studio to export the selected profile. Choose a demo profile, switch between Aurora and Console, try Polish labels and toggle any of six fields. Download the SVG next to your README and paste the generated local Markdown. Download again after changing settings. The file is a static snapshot.
+Open [GitPulse](http://localhost:3000), search for a personal GitHub login and select **Customize card**. Pick Aurora or Console, choose English or Polish and download the SVG. Save it next to your README and paste the Markdown from Card Studio. Download a new snapshot when the underlying numbers change.
 
-The demo-only Dynamic URL option illustrates a future integration using example.com. It will not serve a card. The [V5 reference](http://localhost:3000/prototype.html) includes a standalone dashboard mockup. Its settings are independent of the React app.
+## What the numbers mean
 
-## GitHub lookup
+| View | Data source | Scope |
+| --- | --- | --- |
+| Public profile | GitHub REST | Public repository count, followers and following |
+| Stars and primary languages | GitHub REST | Up to 30 recently updated owned repositories, including forks |
+| Top stars | Optional GitHub GraphQL | Five most starred public repositories |
+| Demo | Local fixtures | Calendar, streaks, badges and a simulated repository checklist |
 
-Search by login, e.g. One0. Public profiles show the reported public repository count, followers, following, and up to 30 recently updated owned repositories (including forks). Stars and primary language counts refer to that sample. Demo achievements, activity, health and streaks stay hidden in GitHub mode. Public cards are static snapshots. Select Demo to return to the simulator.
+Primary languages count repositories with a reported language. A project with no reported language contributes to the sample size only. Demo checklist scores do not measure security. The dynamic card URL in demo mode is illustrative.
 
-To add a top-five public repository ranking, set GITPULSE_GITHUB_TOKEN in .env.local and restart the server. Use a public-read token only. See [integration notes](docs/GITHUB.md).
+For the optional ranking, configure the server as described in the [GitHub guide](docs/GITHUB.md). It covers cache lifetime, quotas, errors and live verification.
 
-## Verify
+## Verify a change
 
 ```sh
 npm run check
@@ -33,15 +41,12 @@ npx playwright install chromium
 npm run test:e2e
 ```
 
-The check command runs ESLint, Next.js type generation, TypeScript, Vitest and a production build. Playwright starts that build on port 3178. Rebuild after edits. CI runs the same checks on pull requests and pushes to main.
+The check command runs lint, type generation, TypeScript, unit tests with coverage and a production build. Playwright starts that build on port 3178. Rebuild after edits.
 
-## Implementation
+## Project guide
 
-- [Workspace](app/page.tsx) shares profile and card settings across views until reload. [Dashboard](app/dashboard.tsx) uses [demo fixtures](lib/demo.ts). The activity calendar is simulated and the stat bars are decorative.
-
-- [Studio](app/studio.tsx) manages local controls, downloads and clipboard actions.
-- [Card generator](lib/card.ts) derives a single SVG for both the preview and download. A closed set of fixture values supplies the text. Repository health is the rounded mean of three sample scores.
-- [Unit tests](tests/card.test.ts) cover rendering, visibility and link options. [Browser tests](e2e/studio.spec.ts) verify downloads and controls.
-- [Roadmap](docs/ROADMAP.md) tracks work remaining before v1.
-
-See [contributing](CONTRIBUTING.md) and [security](SECURITY.md). Licensed under the [MIT License](LICENSE).
+- [Architecture and data boundaries](docs/ARCHITECTURE.md)
+- [Testing and release checks](docs/QUALITY.md)
+- [Security reporting](SECURITY.md) and [community guidelines](CODE_OF_CONDUCT.md)
+- [Polish setup guide](docs/START-PL.md)
+- [Original V5 design study](docs/design/prototype.html) — download and open locally

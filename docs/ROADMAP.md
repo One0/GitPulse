@@ -4,7 +4,7 @@
 | --- | --- | --- |
 | 001 | Local foundation, Card Studio fixtures, CI configuration | Published to main |
 | 002 | Port the V5 dashboard, keyboard navigation and shared profile state | Published to main |
-| 003 | Server-only public GitHub data adapter, validation, caching and rate limits | Implemented, live smoke test pending |
+| 003 | Server-only public GitHub data adapter, validation, caching and rate limits | REST verified, live GraphQL pending |
 | 004 | Activity calendar and language breakdown with documented denominators | Planned |
 | 005 | Explainable checklist, scoring and achievements | Planned |
 | 006 | Live SVG endpoint and README links with escaped input and cache tests | Planned |
