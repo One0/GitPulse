@@ -1,0 +1,16 @@
+name: Feature request
+description: Suggest an improvement for GitPulse.
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do?
+    validations:
+      required: true
+  - type: textarea
+    id: success
+    attributes:
+      label: How would you know it works?
+      description: Give an example or a testable outcome.
+    validations:
+      required: true
